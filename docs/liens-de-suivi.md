@@ -39,7 +39,7 @@ Si DriveMedia change le nom de campagne, garder `utm_source=drivemedia` et `utm_
 - **Téléchargements par campagne** :
   - Google Play Console → Statistiques → Acquisition d'utilisateurs → par campagne UTM ;
   - App Store Connect (équipe « Gerfaut mickael ») → Analytics → Sources → Campagnes. Le nom de campagne y est `source-campagne-variante`, coupé à 40 caractères.
-- **Le tableau de bord** (Looker Studio) réunit les chiffres d'Analytics sur une page partagée.
+- **Le tableau de bord** (Data Studio, ex-Looker Studio), « SmoothRide · Tableau de bord du site » : https://lookerstudio.google.com/reporting/9d441b1e-c65a-46fc-8428-7cd7920e619d . Lien non répertorié, en lecture, sans connexion ; propriétaire le compte Google de Noé, chiffres lus avec ses droits. Sessions, utilisateurs, courbe par jour, visites par source et campagne, clics vers les stores par store et campagne. Le pixel Meta n'y figure pas (ses chiffres sont dans le Gestionnaire d'événements).
 
 ## Le consentement
 
