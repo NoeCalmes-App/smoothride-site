@@ -1,6 +1,6 @@
 # Liens de suivi des campagnes (smoothride.fr)
 
-Mis en place le 3 décembre 2026 (devis INT-2026-224). Une campagne = un lien. Chaque visite qui arrive par ce lien est rattachée à sa campagne dans Google Analytics et dans le pixel Meta, et la campagne suit le visiteur jusqu'au téléchargement : Google Play la reçoit (`referrer`), l'App Store aussi dès que le jeton fournisseur Apple est renseigné (`MESURE.appleProvider`, `src/lib/mesure.ts`).
+Mis en place le 3 décembre 2026 (devis INT-2026-224). Une campagne = un lien. Chaque visite qui arrive par ce lien est rattachée à sa campagne dans Google Analytics et dans le pixel Meta, et la campagne suit le visiteur jusqu'au téléchargement : Google Play la reçoit (`referrer`), l'App Store aussi (`pt=129396715&ct=…`, jeton fournisseur de l'équipe « Gerfaut mickael », `MESURE.appleProvider` dans `src/lib/mesure.ts`).
 
 ## Le modèle
 
@@ -38,7 +38,7 @@ Si DriveMedia change le nom de campagne, garder `utm_source=drivemedia` et `utm_
 - **Côté Meta** : Gestionnaire d'événements, portefeuille SmoothRide, ensemble de données « SmoothRide · site » (`1705335387644718`) : `PageView` et `ClicStore`.
 - **Téléchargements par campagne** :
   - Google Play Console → Statistiques → Acquisition d'utilisateurs → par campagne UTM ;
-  - App Store Connect → Analytics → Sources → Campagnes (une fois le jeton fournisseur renseigné).
+  - App Store Connect (équipe « Gerfaut mickael ») → Analytics → Sources → Campagnes. Le nom de campagne y est `source-campagne-variante`, coupé à 40 caractères.
 - **Le tableau de bord** (Looker Studio) réunit les chiffres d'Analytics sur une page partagée.
 
 ## Le consentement

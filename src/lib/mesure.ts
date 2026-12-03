@@ -22,8 +22,9 @@ export const MESURE = {
   ga4: 'G-PD2M8VH30J',
   /** Pixel Meta « SmoothRide · site », portefeuille business SmoothRide. */
   pixelMeta: '1705335387644718',
-  /** Jeton fournisseur App Store Connect (paramètre `pt` des liens de campagne). */
-  appleProvider: '',
+  /** Jeton fournisseur App Store Connect (paramètre `pt` des liens de campagne) :
+   *  l'identifiant fournisseur de l'équipe « Gerfaut mickael » (relevé le 03/12/2026). */
+  appleProvider: '129396715',
 } as const
 
 const CLE_CHOIX = 'sr-mesure'
