@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { editeur } from '../config/site'
 import { Credit } from './Credit'
 import { Logotype } from './Mark'
+import { oublierChoix } from '../lib/mesure'
 
 const liens = [
   { label: 'Mentions légales', path: '/mentions-legales' },
@@ -35,6 +36,11 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <button type="button" onClick={oublierChoix} className="cale font-semibold text-ink-2 transition-colors hover:text-ink">
+                  Gérer les cookies
+                </button>
+              </li>
             </ul>
           </nav>
         </div>

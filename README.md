@@ -1,6 +1,6 @@
 # SmoothRide — site vitrine
 
-Landing page et pages légales de l'application mobile SmoothRide, publiées sur **smoothride.fr** par GitHub Pages. Site statique : aucun backend, aucun cookie, aucune donnée collectée.
+Landing page et pages légales de l'application mobile SmoothRide, publiées sur **smoothride.fr** par GitHub Pages. Site statique, sans backend. Depuis le 03/12/2026, mesure d'audience (Google Analytics 4) et pixel Meta, **seulement après accord** dans le bandeau cookies : `src/lib/mesure.ts` (identifiants, événements, campagnes) et `src/components/BandeauCookies.tsx`. Les liens de campagne et où lire les chiffres : `docs/liens-de-suivi.md`.
 
 ## Commandes
 

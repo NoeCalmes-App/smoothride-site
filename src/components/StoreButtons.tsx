@@ -1,4 +1,5 @@
 import { stores } from '../config/site'
+import { clicStore, lienStore, type Store } from '../lib/mesure'
 
 /**
  * Les deux boutons de téléchargement.
@@ -39,6 +40,7 @@ interface StoreButtonProps {
   icone: React.ReactNode
   principal: boolean
   store: string
+  cle: Store
 }
 
 // Empilés sur mobile, côte à côte dès 640 px : deux « Bientôt disponible »
@@ -47,7 +49,7 @@ interface StoreButtonProps {
 const BASE =
   'inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-pill px-5 text-[15px] font-extrabold leading-none whitespace-nowrap transition-transform sm:w-auto sm:flex-1 md:flex-initial md:px-6'
 
-function StoreButton({ href, actif, icone, principal, store }: StoreButtonProps) {
+function StoreButton({ href, actif, icone, principal, store, cle }: StoreButtonProps) {
   const style = principal ? 'bg-jade text-jade-ink' : 'border border-line bg-surface text-ink'
   if (!href) {
     return (
@@ -58,7 +60,14 @@ function StoreButton({ href, actif, icone, principal, store }: StoreButtonProps)
     )
   }
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={`${BASE} ${style} hover:-translate-y-0.5 active:translate-y-0`}>
+    // Le lien porte la campagne de la visite (lienStore), calculée au clic :
+    // une campagne captée après le premier rendu compte aussi.
+    <a
+      href={href}
+      onClick={e => { clicStore(cle); e.currentTarget.href = lienStore(cle, href) }}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${BASE} ${style} hover:-translate-y-0.5 active:translate-y-0`}>
       {icone}
       <span className="cale">{actif}</span>
     </a>
@@ -70,8 +79,8 @@ function StoreButton({ href, actif, icone, principal, store }: StoreButtonProps)
 // disponible » et non cliquable, et le lien actif paraissait secondaire.
 export function StoreButtons({ className = '' }: { className?: string }) {
   const googleSeul = !stores.appStore && Boolean(stores.googlePlay)
-  const apple = <StoreButton key="apple" store="App Store" href={stores.appStore} actif="Télécharger sur l'App Store" icone={<AppleIcon />} principal={!googleSeul} />
-  const google = <StoreButton key="google" store="Google Play" href={stores.googlePlay} actif="Télécharger sur Google Play" icone={<GooglePlayIcon />} principal={googleSeul} />
+  const apple = <StoreButton key="apple" store="App Store" cle="app_store" href={stores.appStore} actif="Télécharger sur l'App Store" icone={<AppleIcon />} principal={!googleSeul} />
+  const google = <StoreButton key="google" store="Google Play" cle="google_play" href={stores.googlePlay} actif="Télécharger sur Google Play" icone={<GooglePlayIcon />} principal={googleSeul} />
   return (
     <div className={`flex w-full flex-col gap-3 sm:flex-row md:w-auto ${className}`}>
       {googleSeul ? [google, apple] : [apple, google]}

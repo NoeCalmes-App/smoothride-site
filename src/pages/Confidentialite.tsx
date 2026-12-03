@@ -145,6 +145,7 @@ export default function Confidentialite() {
             <><strong>Apple Inc.</strong> et <strong>Google LLC</strong> : l'encaissement des abonnements, chacun sur sa boutique ; la connexion avec votre compte Apple ou Google, si vous la choisissez ; et l'attestation d'intégrité de l'application (App Attest et DeviceCheck chez Apple, Play Integrity chez Google). Ils nous transmettent l'état de l'abonnement, jamais votre moyen de paiement.</>,
             <><strong>Meta Platforms Ireland Limited</strong>, seulement si vous l'acceptez : la mesure des publicités décrite à la section 5. Meta traite ces données selon sa propre <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noreferrer">politique de confidentialité</a>. Une agence qui gère nos publicités voit les résultats de cette mesure dans les outils de Meta, sous forme de chiffres.</>,
             <><strong>{hebergeur.nom}</strong> ({hebergeur.service}) : l'hébergement de ce site.</>,
+            <><strong>Google</strong> (Google Analytics) et <strong>Meta</strong> (pixel Meta), seulement si vous l'acceptez sur le site : la mesure de fréquentation et des publicités décrite à la section 12.</>,
           ]}
         />
         <p>
@@ -168,7 +169,7 @@ export default function Confidentialite() {
           notifications, contrôle d'intégrité, fichiers de dos-d'âne, Street View pour l'éditeur) et
           ses opérations de support, qui peuvent avoir lieu depuis d'autres pays, notamment les
           États-Unis ; <strong>Meta</strong>, si vous avez accepté la mesure des publicités, dont les
-          données peuvent être traitées aux États-Unis ; et <strong>GitHub</strong>, société américaine, qui héberge ce site. Ces transferts sont
+          données peuvent être traitées aux États-Unis ; <strong>GitHub</strong>, société américaine, qui héberge ce site ; et, si vous l'acceptez sur le site, <strong>Google Analytics</strong> et le <strong>pixel Meta</strong> (section 12). Ces transferts sont
           encadrés par les <strong>clauses contractuelles types</strong> de la Commission
           européenne, complétées par les garanties techniques de ces prestataires (chiffrement en
           transit et au repos).
@@ -185,6 +186,7 @@ export default function Confidentialite() {
             <><strong>Abonnement</strong> : son état et ses dates, tant que votre compte existe. Après la suppression du compte, seule la trace comptable est gardée (voir Facturation).</>,
             <><strong>Rapports de plantage</strong> : 90 jours.</>,
             <><strong>Mesure des publicités</strong> : ces données sont conservées par Meta, selon ses propres règles. Nous n'en gardons aucune copie sur nos serveurs. Votre choix reste enregistré sur votre téléphone.</>,
+            <><strong>Mesure du site</strong> (si vous l'acceptez) : 14 mois au plus dans Google Analytics ; chez Meta, selon ses propres règles. Votre choix sur le site : 6 mois dans votre navigateur.</>,
             <><strong>Journaux techniques</strong> : jusqu'à 12 mois.</>,
             <><strong>Facturation</strong> : conservée par Apple et Google selon leurs propres règles, et, de notre côté, par le journal des paiements (identifiant et adresse e-mail du compte, boutique, offre, prix, date, numéro de transaction), gardé pour la durée légale de conservation comptable (10 ans), y compris après la suppression du compte.</>,
           ]}
@@ -194,7 +196,7 @@ export default function Confidentialite() {
       <Section titre="9. Vos droits">
         <p>
           Vous disposez des droits d'accès, de rectification, d'effacement, de limitation,
-          d'opposition et de portabilité prévus par le RGPD. Trois d'entre eux s'exercent
+          d'opposition et de portabilité prévus par le RGPD. Quatre d'entre eux s'exercent
           directement, sans nous écrire :
         </p>
         <Liste
@@ -202,6 +204,7 @@ export default function Confidentialite() {
             <><strong>Effacement</strong> : onglet « Compte » → « Supprimer mon compte », dans l'application. Le compte, les favoris, l'historique, le compteur de trajets et l'état d'abonnement sont supprimés. Restent, comme indiqué à la section 8, le journal des paiements, qui garde votre adresse e-mail, et vos signalements de dos-d'âne, détachés de votre compte. Voir aussi <Link to="/supprimer-compte">la marche à suivre détaillée</Link>.</>,
             <><strong>Opposition à la géolocalisation</strong> : retirez l'autorisation dans les réglages de votre téléphone, à tout moment.</>,
             <><strong>Retrait de votre accord à la mesure des publicités</strong> : onglet « Compte » → « Mesure des publicités », à tout moment. Sur iPhone, ce lien ouvre les réglages de l'application, où se trouve l'autorisation de suivi. Plus rien ne part chez Meta à partir de ce moment.</>,
+            <><strong>Retrait de votre accord à la mesure du site</strong> : lien « Gérer les cookies » en bas de chaque page du site, à tout moment.</>,
           ]}
         />
         <p>
@@ -235,11 +238,29 @@ export default function Confidentialite() {
 
       <Section titre="12. Le site">
         <p>
-          Le site <strong>{domaine}</strong>, lui, reste une vitrine statique : aucun cookie, aucun
-          traceur, aucune mesure d'audience, aucun formulaire. Les seules données qu'il occasionne
-          sont les journaux techniques de {hebergeur.nom} et, si vous nous écrivez, le contenu de
-          votre message et votre adresse e-mail, conservés le temps d'y répondre, puis trois ans
-          à titre de preuve, en vertu de notre intérêt légitime à traiter vos demandes.
+          Le site <strong>{domaine}</strong> n'a aucun formulaire. Il peut mesurer sa fréquentation
+          et l'efficacité de nos publicités, mais <strong>seulement si vous l'acceptez</strong> dans
+          le bandeau qui s'affiche à votre première visite. Tant que vous n'avez pas cliqué
+          « Accepter », aucun cookie de mesure n'est déposé et rien ne part chez Google ni chez Meta.
+        </p>
+        <Liste
+          items={[
+            <><strong>Google Analytics</strong> (Google Ireland Limited) : les pages vues, la provenance de la visite (lien de campagne, réseau social, moteur de recherche), le type d'appareil et de navigateur, la ville approximative, et les clics vers l'App Store et Google Play. Votre adresse IP n'est pas conservée par Google Analytics. Les données sont gardées 14 mois au plus.</>,
+            <><strong>Pixel Meta</strong> (Meta Platforms Ireland Limited) : les pages vues et les clics vers l'App Store et Google Play, pour savoir quelles publicités Facebook et Instagram amènent des visiteurs et pour pouvoir montrer nos publicités aux personnes qui ont déjà visité le site. Meta traite ces données selon sa propre <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noreferrer">politique de confidentialité</a>. Une agence qui gère nos publicités voit les résultats de cette mesure dans les outils de Meta, sous forme de chiffres.</>,
+            <><strong>Aucun nom, e-mail ni numéro de téléphone</strong> n'est collecté par le site.</>,
+          ]}
+        />
+        <p>
+          Base légale : votre consentement. Votre choix (accord ou refus) est gardé dans votre
+          navigateur pendant 6 mois, puis redemandé. Vous pouvez le changer à tout moment avec le
+          lien <strong>« Gérer les cookies »</strong> en bas de chaque page. Google et Meta peuvent
+          traiter ces données aux États-Unis, dans le cadre des garanties décrites à la section 7.
+        </p>
+        <p>
+          Dans tous les cas, le site occasionne les journaux techniques de {hebergeur.nom} et, si
+          vous nous écrivez, le contenu de votre message et votre adresse e-mail, conservés le temps
+          d'y répondre, puis trois ans à titre de preuve, en vertu de notre intérêt légitime à
+          traiter vos demandes.
         </p>
       </Section>
 
