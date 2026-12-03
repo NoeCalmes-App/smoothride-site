@@ -28,18 +28,29 @@ const origine = `https://${domaine}`
 
 const coquille = join(dist, 'index.html')
 copyFileSync(coquille, join(dist, '404.html'))
+// L'ADRESSE OFFICIELLE D'UNE PAGE FINIT PAR « / » (/confidentialite/). GitHub
+// Pages sert le dossier confidentialite/index.html : /confidentialite (sans
+// « / ») répond par une redirection 301. Le sitemap et la balise canonical
+// donnent donc la version avec « / », sinon Google classe la page en « Page avec
+// redirection » (e-mail Search Console du 03/12/2026). Chaque copie reçoit sa
+// propre canonical : la coquille pointe sur l'accueil, et une page qui se dit
+// copie de l'accueil n'est pas indexée.
+const adresse = (path) => (path === '/' ? '/' : `${path.replace(/\/$/, '')}/`)
+const html = readFileSync(coquille, 'utf8')
 for (const { path } of routes) {
   if (path === '/') continue
   const dossier = join(dist, path.replace(/^\//, ''))
   mkdirSync(dossier, { recursive: true })
-  copyFileSync(coquille, join(dossier, 'index.html'))
+  const page = html.replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${origine}${adresse(path)}"`)
+  if (page === html) throw new Error('postbuild : balise canonical introuvable dans index.html')
+  writeFileSync(join(dossier, 'index.html'), page)
 }
 
 const jour = new Date().toISOString().slice(0, 10)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes.map(({ path, priorite }) => `  <url>
-    <loc>${origine}${path === '/' ? '/' : path}</loc>
+    <loc>${origine}${adresse(path)}</loc>
     <lastmod>${jour}</lastmod>
     <priority>${priorite}</priority>
   </url>`).join('\n')}
