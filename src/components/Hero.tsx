@@ -23,6 +23,21 @@ export function Hero() {
   const { ecranAccueil } = useEcrans()
   return (
     <section className="relative overflow-hidden bg-bg text-ink">
+      {/* LE FOND (Noé, 26/12/2026 : « mettre quelque chose derrière pour rendre plus joli, léger ») : une grande
+          bosse douce, celle du logo (le dos-d'âne), et une lueur verte derrière le téléphone. AUCUN TRAIT : un essai
+          de plan de ville en lignes fines a été refusé (« c'est pas beau »). En noir la bosse est GRISE (le vert
+          foncé sur noir faisait terne, Noé a choisi « le premier »). Sur ordinateur seulement. */}
+      <div className="fond-haut" aria-hidden="true">
+        <svg viewBox="0 0 1000 600" preserveAspectRatio="none" fill="none">
+          <defs>
+            <linearGradient id="fond-bosse" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style={{ stopColor: 'var(--fond-bosse)', stopOpacity: 'var(--fond-bosse-fort)' }} />
+              <stop offset="1" style={{ stopColor: 'var(--fond-bosse)', stopOpacity: 0 }} />
+            </linearGradient>
+          </defs>
+          <path d="M0 600 C 0 120, 1000 120, 1000 600 Z" fill="url(#fond-bosse)" />
+        </svg>
+      </div>
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-12 md:px-8 md:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6 lg:py-20">
         <div className="relative z-10 min-w-0 text-center lg:text-left">
           <h1 className="promesse text-[8.8vw] font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-[3rem] md:text-[3.6rem] xl:text-[4.1rem]">

@@ -311,6 +311,41 @@ mark.a-completer {
   background: #0b0f0e;
 }
 
+/* LE FOND DU HAUT DE PAGE, SUR ORDINATEUR SEULEMENT (Noé, 26/12/2026) : une
+   grande bosse douce (le dos-d'âne du logo) et une lueur verte derrière le
+   téléphone. Aucun trait ; le texte reste sur un fond uni.
+   - en clair : bosse vert pâle ;
+   - en nuit : bosse GRISE (blanc à 7 %), le vert foncé sur noir faisait terne. */
+.fond-haut {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .fond-haut {
+    --fond-bosse: var(--color-jade);
+    --fond-bosse-fort: 0.13;
+    --fond-lueur: color-mix(in srgb, var(--color-jade) 14%, transparent);
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 34% 58% at 73% 46%, var(--fond-lueur), transparent 72%);
+  }
+  :root[data-ambiance='nuit'] .fond-haut {
+    --fond-bosse: #ffffff;
+    --fond-bosse-fort: 0.075;
+    --fond-lueur: rgba(63, 224, 172, 0.09);
+  }
+  .fond-haut > svg {
+    position: absolute;
+    left: 73%;
+    bottom: 0;
+    /* plus étroite sur un petit écran d'ordinateur : elle ne passe jamais derrière les boutons */
+    width: min(760px, 58vw);
+    height: min(600px, 46vw);
+    transform: translateX(-50%);
+  }
+}
+
 /* LA FIN : un grand bloc vert, le signe de l'application en filigrane. Le
    vert est celui de l'ambiance. */
 .fin {
