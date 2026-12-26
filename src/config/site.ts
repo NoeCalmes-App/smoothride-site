@@ -10,14 +10,28 @@
 
 export const SITE_URL: string = import.meta.env.VITE_SITE_URL ?? 'https://smoothride.fr'
 
+/**
+ * L'AMBIANCE DU SITE : « clair » (fond blanc, vert profond : le choix de Noé,
+ * 26/12/2026, « en blanc c'est mieux ») ou « nuit » (le noir des visuels des
+ * stores). Une seule pour tout le site ; src/main.tsx la
+ * pose sur <html>, src/index.css fait le reste.
+ *
+ * ⚠️ RÈGLE DE NOÉ (26/12/2026) : LES ÉCRANS SUIVENT LE SITE. Site blanc,
+ * écrans en clair ; site noir, écrans en sombre. Jamais le mélange. Les deux
+ * jeux d'écrans existent (src/assets/reel/ecrans.ts choisit le bon) : changer
+ * ce mot suffit. Penser aussi à la couleur `theme-color` de index.html
+ * (#070A09 en nuit, #FFFFFF en clair).
+ */
+export const ambiance: 'clair' | 'nuit' = 'clair'
+
 export const app = {
   nom: 'SmoothRide',
   /** La promesse, celle des fiches App Store et Google Play (choix de Noé
    *  du 27/10/2026 : « Votre trajet sans les dos-d'âne », plus parlant que
    *  l'ancienne accroche ; le client a banni ce mot le 23/11/2026). */
   accroche: ['Votre trajet,', "sans les dos-d'âne."],
-  description:
-    "SmoothRide compare deux routes, compte les dos-d'âne sur chacune et te dit ce que le confort coûte en minutes. À toi de choisir.",
+  /** Sous le titre : court (refonte du 26/12/2026). Les chiffres sont dits par la route, juste en dessous. */
+  description: "SmoothRide compare deux routes et compte les dos-d'âne sur chacune. À toi de choisir.",
   /** Une phrase pour les moteurs de recherche et les réseaux (< 160 caractères). */
   metaDescription:
     "SmoothRide, l'app qui compare deux trajets, compte les dos-d'âne sur chacun et te dit ce que le confort coûte en minutes. Aussi sur CarPlay et Android Auto.",

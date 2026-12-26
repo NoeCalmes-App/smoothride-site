@@ -10,28 +10,28 @@
 
 /* LA CHARTE, RECOPIÉE DE LA MAQUETTE (smoothride-mockups.css).
 
-   UNE SEULE AMBIANCE POUR TOUT LE SITE — la sombre, celle de l'app par
-   défaut et celle des écrans capturés. La maquette en a deux ; on n'en mélange
-   jamais deux sur un même site. Pour passer en clair : remplacer les valeurs
-   ci-dessous par celles de `.srv-light` de la maquette (fond #FFFFFF, surface
-   #F2F6F5, ligne #DDE7E3, encre #0A1F19 / #48635A / #647873, jade #07845E
-   sur encre blanche) — et rien d'autre à toucher, tout le site lit ces noms.
+   UNE SEULE AMBIANCE POUR TOUT LE SITE, choisie dans src/config/site.ts
+   (`ambiance`) : « nuit » (le bloc `:root[data-ambiance='nuit']`, le noir des
+   visuels des stores, celle du site aujourd'hui) ou « clair » (les valeurs
+   ci-dessous, celles de `.srv-light` de la maquette). On n'en mélange jamais
+   deux, et les captures suivent : écrans sombres sur le site noir, écrans
+   clairs sur le site blanc.
    Un seul vert par ambiance : le jade sert au bouton, au titre, à l'icône. */
 @theme {
   --font-sans: 'Overpass', system-ui, -apple-system, sans-serif;
 
-  --color-bg: #0a1310;
-  --color-bg-deep: #060d0b;
-  --color-surface: #16241f;
-  --color-surface-2: #1f312a;
-  --color-line: #2b4139;
-  --color-ink: #f0fdf8;
-  --color-ink-2: #9fb3ac;
-  --color-ink-3: #7c918a;
-  --color-jade: #3fe0ac;
-  --color-jade-ink: #04231a;
-  --color-rouge: #ff6b5e;
-  --color-rouge-fg: #ff8c80;
+  --color-bg: #ffffff;
+  --color-bg-deep: #f2f6f5;
+  --color-surface: #f2f6f5;
+  --color-surface-2: #e6eeeb;
+  --color-line: #dde7e3;
+  --color-ink: #0a1f19;
+  --color-ink-2: #48635a;
+  --color-ink-3: #647873;
+  --color-jade: #07845e;
+  --color-jade-ink: #ffffff;
+  --color-rouge: #e9503f;
+  --color-rouge-fg: #c93a2b;
 
   /* Rayons : quatre valeurs, pas une de plus */
   --radius-pill: 999px;
@@ -39,7 +39,23 @@
   --radius-control: 12px;
   --radius-tile: 10px;
 
-  --shadow-float: 0 24px 48px -20px rgba(0, 0, 0, 0.6), 0 8px 18px -10px rgba(0, 0, 0, 0.4);
+  --shadow-float: 0 30px 60px -28px rgba(10, 31, 25, 0.45), 0 10px 22px -12px rgba(10, 31, 25, 0.25);
+}
+
+:root[data-ambiance='nuit'] {
+  --color-bg: #070a09;
+  --color-bg-deep: #0c1210;
+  --color-surface: #121a17;
+  --color-surface-2: #1a2521;
+  --color-line: #24322d;
+  --color-ink: #ffffff;
+  --color-ink-2: #a9b8b2;
+  --color-ink-3: #7f918a;
+  --color-jade: #3fe0ac;
+  --color-jade-ink: #04231a;
+  --color-rouge: #ff6b5e;
+  --color-rouge-fg: #ff8c80;
+  --shadow-float: 0 30px 60px -24px rgba(0, 0, 0, 0.75), 0 10px 22px -12px rgba(0, 0, 0, 0.5);
 }
 
 html {
@@ -53,6 +69,13 @@ body {
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Sur le site noir, le cadre noir des téléphones se perd dans le fond : un
+   liseré clair le détache, comme sur les visuels des stores. */
+:root[data-ambiance='nuit'] .phone,
+:root[data-ambiance='nuit'] .tableau {
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.2), var(--shadow-float);
 }
 
 /* LE CALAGE — Overpass a l'axe optique HAUT. Mesuré à 15 px : la ligne de
@@ -113,4 +136,222 @@ mark.a-completer {
   padding: 0 0.3em;
   border-radius: 4px;
   font-weight: 600;
+}
+
+/* ───────────────────────── L'ACCUEIL DU 26 DÉCEMBRE 2026 ─────────────────────────
+   LE DESSIN DU HAUT DE PAGE : le ruban vert de la bannière Google Play, la
+   route douce. Rien d'autre, exprès. */
+.trace {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+}
+.trace-doux {
+  stroke: var(--color-jade);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trace-venir 0.9s cubic-bezier(0.5, 0, 0.2, 1) 0.05s forwards;
+}
+/* Le point qui roule sur la route douce, sans à-coup. */
+.trace-point {
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+  opacity: 0;
+  animation: trace-rouler 5s linear 0.9s infinite;
+}
+@keyframes trace-venir {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes trace-rouler {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  4%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* Le téléphone du haut de page. */
+.phone-devant {
+  --phone-w: min(250px, 60vw);
+}
+@media (min-width: 1024px) {
+  .phone-devant {
+    --phone-w: 296px;
+  }
+}
+.flotte {
+  animation: flotter 7s ease-in-out infinite;
+}
+@keyframes flotter {
+  50% {
+    translate: 0 -10px;
+  }
+}
+/* « sans les dos-d'âne. » tient toujours sur une ligne. */
+.promesse em {
+  white-space: nowrap;
+}
+
+/* « CHOISIS TON TRAJET » (Route.tsx) : la route dessinée comme le signe de
+   l'application, en trait épais. Rouge, le plus rapide ; verte, le plus doux. */
+.profil {
+  color: var(--color-rouge);
+  transition: color 0.6s ease;
+}
+.profil-doux {
+  color: var(--color-jade);
+}
+.profil-dos {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.4s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.3s ease;
+}
+.profil-dos-plat {
+  transform: scaleY(0);
+  opacity: 0;
+}
+.trajet {
+  cursor: pointer;
+}
+.trajet-actif {
+  box-shadow: 0 0 0 1px var(--color-jade), 0 16px 34px -20px color-mix(in srgb, var(--color-jade) 80%, transparent);
+}
+.trajet:focus-visible {
+  outline: 2px solid var(--color-jade);
+  outline-offset: 3px;
+}
+
+/* LES CASES (Moments.tsx) : deux grandes, deux petites. Une phrase, une
+   ligne, un écran. Elles suivent l'ambiance du site, comme leurs écrans. */
+.case {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.case-titre {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.case-ligne {
+  margin-top: 0.6rem;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+@media (min-width: 1024px) {
+  .case-titre {
+    font-size: 2rem;
+  }
+  .case-ligne {
+    font-size: 18px;
+  }
+}
+.phone-case {
+  --phone-w: 232px;
+}
+@media (min-width: 1024px) {
+  .phone-case {
+    --phone-w: 262px;
+  }
+}
+/* UNE PARTIE d'un écran seulement, là où est l'information : la fenêtre a
+   une hauteur fixe, le téléphone est calé en bas (ou en haut), et le reste
+   s'efface en fondu. */
+.partie-ecran {
+  position: relative;
+  height: 262px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+.partie-ecran .phone {
+  flex: none;
+}
+.partie-bas {
+  align-items: flex-end;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 34%);
+}
+.partie-bas .phone {
+  margin-bottom: 22px;
+}
+.partie-haut {
+  align-items: flex-start;
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 30%);
+  mask-image: linear-gradient(to top, transparent 0, #000 30%);
+}
+/* L'écran de bord de la voiture : un cadre large, dessiné. */
+.tableau {
+  overflow: hidden;
+  border: 8px solid #0b0f0e;
+  border-radius: 26px;
+  background: #0b0f0e;
+  box-shadow: var(--shadow-float);
+}
+.tableau > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  /* la capture CarPlay claire a ses propres coins arrondis, transparents */
+  background: #0b0f0e;
+}
+
+/* LA FIN : un grand bloc vert, le signe de l'application en filigrane. Le
+   vert est celui de l'ambiance ; les boutons s'y inversent. */
+.fin {
+  position: relative;
+  overflow: hidden;
+  border-radius: 36px;
+  background: var(--color-jade);
+  color: var(--color-jade-ink);
+}
+.fin-signe {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: auto;
+  color: var(--color-jade-ink);
+  opacity: 0.1;
+  pointer-events: none;
+}
+.fin a,
+.fin span[aria-disabled] {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border-color: var(--color-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-doux,
+  .trace-point,
+  .flotte {
+    animation: none;
+  }
+  .trace-doux {
+    stroke-dashoffset: 0;
+  }
+  .trace-point {
+    offset-distance: 62%;
+    opacity: 1;
+  }
+  .profil,
+  .profil-dos {
+    transition: none;
+  }
 }
