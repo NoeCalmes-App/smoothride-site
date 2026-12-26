@@ -21,7 +21,7 @@ import { trajets } from '../assets/reel/ecrans'
 type Choix = 'rapide' | 'doux'
 
 // Les chiffres viennent de src/assets/reel/ecrans.ts : ce sont ceux de l'écran
-// du haut de page, qui dépend de l'ambiance du site.
+// du haut de page : les mêmes chiffres dans les deux ambiances du site.
 const TRAJETS: Record<Choix, { nom: string; minutes: number; dos: number }> = { rapide: trajets.rapide, doux: trajets.doux }
 
 // Le dessin : 600 de large, le trait à 74 de haut. Autant d'emplacements que

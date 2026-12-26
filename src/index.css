@@ -330,16 +330,22 @@ mark.a-completer {
   opacity: 0.1;
   pointer-events: none;
 }
-/* Sur le bloc vert, les deux boutons s'opposent : le premier blanc à texte
-   sombre, le second sombre à texte blanc. */
+/* Sur le bloc vert, les deux boutons s'opposent, de la même façon dans les
+   deux ambiances : le premier blanc à texte sombre, le second (Google Play)
+   noir à texte blanc. Couleurs fixes, exprès : avec les jetons, le noir et le
+   blanc s'échangeaient en nuit. */
 .fin .btn-plein {
-  background: var(--color-bg);
-  color: var(--color-ink);
+  background: #ffffff;
+  color: #0a1f19;
 }
 .fin .btn-second {
-  background: var(--color-ink);
-  color: var(--color-bg);
-  border-color: var(--color-ink);
+  background: #0a1f19;
+  color: #ffffff;
+  border-color: #0a1f19;
+}
+:root[data-ambiance='nuit'] .fin .btn-second {
+  background: #070a09;
+  border-color: #070a09;
 }
 
 @media (prefers-reduced-motion: reduce) {

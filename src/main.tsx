@@ -3,10 +3,10 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App'
 import { initialiserMesure } from './lib/mesure'
-import { ambiance } from './config/site'
+import { initialiserAmbiance } from './lib/ambiance'
 
-// L'ambiance du site (claire ou nuit) : une seule, choisie dans config/site.ts.
-document.documentElement.dataset.ambiance = ambiance
+// L'ambiance du site (nuit par défaut, claire au choix du visiteur) : voir lib/ambiance.ts.
+initialiserAmbiance()
 
 initialiserMesure()
 

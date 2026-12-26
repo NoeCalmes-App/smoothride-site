@@ -1,5 +1,5 @@
 import { app } from '../config/site'
-import { ecranCarte, ecranVoiture, petitesCases } from '../assets/reel/ecrans'
+import { useEcrans } from '../assets/reel/ecrans'
 
 /**
  * QUATRE CASES, de tailles différentes (deux grandes, deux petites), une
@@ -18,6 +18,7 @@ import { ecranCarte, ecranVoiture, petitesCases } from '../assets/reel/ecrans'
  * des stores et de l'application : s'il change là-bas, il change ici.
  */
 export function Moments() {
+  const { ecranCarte, ecranVoiture, petitesCases } = useEcrans()
   const [premiere, seconde] = petitesCases
   return (
     <section className="bg-bg" id="decouvrir">

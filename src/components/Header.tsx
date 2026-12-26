@@ -1,13 +1,35 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { Logotype } from './Mark'
+import { basculerAmbiance, useAmbiance } from '../lib/ambiance'
 
 const liens = [
   { label: 'Support', path: '/support' },
   { label: 'Confidentialité', path: '/confidentialite' },
   { label: 'CGU', path: '/cgu' },
 ]
+
+/**
+ * Le bouton clair / sombre (Noé, 26/12/2026 : « si je veux passer au clair, je
+ * clique »). Il montre où l'on VA : le soleil sur le site noir, la lune sur le
+ * site blanc. Tout le site suit, écrans et logo compris.
+ */
+function BoutonAmbiance() {
+  const nuit = useAmbiance() === 'nuit'
+  const libelle = nuit ? 'Passer le site en clair' : 'Passer le site en sombre'
+  return (
+    <button
+      type="button"
+      onClick={basculerAmbiance}
+      aria-label={libelle}
+      title={libelle}
+      className="flex h-10 w-10 items-center justify-center rounded-pill border border-line bg-surface text-ink transition-colors hover:bg-surface-2"
+    >
+      {nuit ? <Sun size={19} strokeWidth={2.2} aria-hidden="true" /> : <Moon size={19} strokeWidth={2.2} aria-hidden="true" />}
+    </button>
+  )
+}
 
 export function Header() {
   const [ouvert, setOuvert] = useState(false)
@@ -30,17 +52,21 @@ export function Header() {
               {l.label}
             </Link>
           ))}
+          <BoutonAmbiance />
         </nav>
 
+        <div className="flex items-center gap-1.5 md:hidden">
+          <BoutonAmbiance />
         <button
           type="button"
           onClick={() => setOuvert(o => !o)}
           aria-expanded={ouvert}
           aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'}
-          className="flex h-10 w-10 items-center justify-center rounded-control text-ink md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-control text-ink"
         >
           {ouvert ? <X size={24} /> : <Menu size={24} />}
         </button>
+        </div>
       </div>
 
       {ouvert && (

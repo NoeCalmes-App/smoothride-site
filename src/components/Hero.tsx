@@ -1,7 +1,7 @@
 import { Car } from 'lucide-react'
 import { app } from '../config/site'
 import { StoreButtons } from './StoreButtons'
-import { ecranAccueil } from '../assets/reel/ecrans'
+import { useEcrans } from '../assets/reel/ecrans'
 
 /**
  * Le haut de page (refait le 26 décembre 2026). TRÈS PEU DE CHOSES, exprès
@@ -9,8 +9,8 @@ import { ecranAccueil } from '../assets/reel/ecrans'
  *
  *   - à gauche, la promesse, une phrase, les deux boutons de téléchargement ;
  *   - à droite, UN téléphone. Noé y veut le PREMIER écran de l'application
- *     (les deux routes dessinées, « beaucoup plus parlant ») ; l'écran dépend
- *     de l'ambiance, il est choisi dans src/assets/reel/ecrans.ts ;
+ *     (les deux routes dessinées, « beaucoup plus parlant ») ; le même écran
+ *     en clair et en sombre, selon l'ambiance (src/assets/reel/ecrans.ts) ;
  *   - derrière, UN ruban vert : la route douce, celle de la bannière Google
  *     Play de l'application. Il se trace à l'arrivée, puis un point roule
  *     dessus, sans à-coup.
@@ -20,6 +20,7 @@ import { ecranAccueil } from '../assets/reel/ecrans'
 const ROUTE_DOUCE = 'M-900 720 C -560 720, -260 720, -60 690 C 110 664, 200 560, 300 430 C 400 300, 560 300, 700 240 C 810 192, 890 130, 990 40'
 
 export function Hero() {
+  const { ecranAccueil } = useEcrans()
   return (
     <section className="relative overflow-hidden bg-bg text-ink">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-12 md:px-8 md:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6 lg:py-20">

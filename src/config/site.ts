@@ -11,18 +11,18 @@
 export const SITE_URL: string = import.meta.env.VITE_SITE_URL ?? 'https://smoothride.fr'
 
 /**
- * L'AMBIANCE DU SITE : « clair » (fond blanc, vert profond : le choix de Noé,
- * 26/12/2026, « en blanc c'est mieux ») ou « nuit » (le noir des visuels des
- * stores). Une seule pour tout le site ; src/main.tsx la
- * pose sur <html>, src/index.css fait le reste.
+ * L'AMBIANCE PAR DÉFAUT DU SITE : « nuit » (le noir des visuels des stores,
+ * choix de Noé le 26/12/2026 au soir) ou « clair ». Le visiteur peut changer
+ * avec le bouton de l'en-tête (src/lib/ambiance.ts) ; le site rouvre toujours
+ * dans celle-ci.
  *
  * ⚠️ RÈGLE DE NOÉ (26/12/2026) : LES ÉCRANS SUIVENT LE SITE. Site blanc,
  * écrans en clair ; site noir, écrans en sombre. Jamais le mélange. Les deux
- * jeux d'écrans existent (src/assets/reel/ecrans.ts choisit le bon) : changer
- * ce mot suffit. Penser aussi à la couleur `theme-color` de index.html
- * (#070A09 en nuit, #FFFFFF en clair).
+ * jeux d'écrans existent (src/assets/reel/ecrans.ts). Si ce mot change, changer
+ * aussi `data-ambiance` et `theme-color` dans index.html (#070A09 en nuit,
+ * #FFFFFF en clair) : c'est ce que le navigateur peint avant le script.
  */
-export const ambiance: 'clair' | 'nuit' = 'clair'
+export const ambiance: 'clair' | 'nuit' = 'nuit'
 
 export const app = {
   nom: 'SmoothRide',
