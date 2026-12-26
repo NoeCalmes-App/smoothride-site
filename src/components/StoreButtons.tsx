@@ -50,7 +50,10 @@ const BASE =
   'inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-pill px-5 text-[15px] font-extrabold leading-none whitespace-nowrap transition-transform sm:w-auto sm:flex-1 md:flex-initial md:px-6'
 
 function StoreButton({ href, actif, icone, principal, store, cle }: StoreButtonProps) {
-  const style = principal ? 'bg-jade text-jade-ink' : 'border border-line bg-surface text-ink'
+  // Les classes btn-plein / btn-second ne servent qu'au bloc de fin (index.css, .fin) : là, le premier bouton
+  // est blanc et le second NOIR à texte blanc (Noé, 26/12/2026 : « inversé par rapport à Apple »). En haut de
+  // page, rien ne change.
+  const style = principal ? 'btn-plein bg-jade text-jade-ink' : 'btn-second border border-line bg-surface text-ink'
   if (!href) {
     return (
       <span className={`${BASE} ${style} cursor-default`} aria-disabled="true" title={`${store} — bientôt disponible`}>

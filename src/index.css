@@ -312,7 +312,7 @@ mark.a-completer {
 }
 
 /* LA FIN : un grand bloc vert, le signe de l'application en filigrane. Le
-   vert est celui de l'ambiance ; les boutons s'y inversent. */
+   vert est celui de l'ambiance. */
 .fin {
   position: relative;
   overflow: hidden;
@@ -330,11 +330,16 @@ mark.a-completer {
   opacity: 0.1;
   pointer-events: none;
 }
-.fin a,
-.fin span[aria-disabled] {
+/* Sur le bloc vert, les deux boutons s'opposent : le premier blanc à texte
+   sombre, le second sombre à texte blanc. */
+.fin .btn-plein {
   background: var(--color-bg);
   color: var(--color-ink);
-  border-color: var(--color-bg);
+}
+.fin .btn-second {
+  background: var(--color-ink);
+  color: var(--color-bg);
+  border-color: var(--color-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
